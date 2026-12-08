@@ -1,29 +1,84 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <title>ShieldScan</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <header class="topbar">
+        <div class="brand">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="#22d3ee" stroke-width="2" fill="#083344"/>
+                <path d="M9 12.2L11 14.2L15.2 10" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+                <h1>ShieldScan</h1>
+                <span class="subtitle">Zero-Server Protection</span>
+            </div>
+        </div>
+        <span class="live-pill"><span class="pulse-dot"></span>ON-DEVICE</span>
+    </header>
 
-<h1>ShieldScan</h1>
+    <section id="verdictCard" class="verdict-card state-neutral">
+        <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 80 80" aria-hidden="true">
+                <circle class="gauge-track" cx="40" cy="40" r="33"/>
+                <circle id="gaugeFill" class="gauge-fill" cx="40" cy="40" r="33"/>
+            </svg>
+            <div class="gauge-center">
+                <span id="scoreValue" class="gauge-num">0%</span>
+                <span class="gauge-label">RISK</span>
+            </div>
+        </div>
 
-<div id="status"></div>
+        <div class="verdict-info">
+            <div class="verdict-row">
+                <span id="status" class="verdict-title">Scanning</span>
+                <span id="riskBadge" class="risk-badge">WAIT</span>
+            </div>
+            <div id="confidenceText" class="confidence-line">Confidence: —</div>
+            <div id="domainMeta" class="domain-chip">Analyzing active tab...</div>
+        </div>
+    </section>
 
-<p id="url"></p>
+    <section class="url-box">
+        <div class="url-header">
+            <span class="section-label">INSPECTED URL</span>
+            <button id="copyUrlBtn" type="button" class="copy-btn" title="Copy URL">Copy</button>
+        </div>
+        <p id="url" class="url-text"></p>
+    </section>
 
-<div class="bar">
-    <div id="riskBar"></div>
-</div>
+    <section class="layers-grid" aria-label="Detection layers">
+        <div id="layerUrl" class="layer-chip">URL</div>
+        <div id="layerTypo" class="layer-chip">Brand</div>
+        <div id="layerDom" class="layer-chip">DOM</div>
+        <div id="layerRdap" class="layer-chip">RDAP</div>
+    </section>
 
-<div id="score"></div>
+    <section class="panel">
+        <div class="section-label">DETECTION SIGNALS</div>
+        <div id="reasons" class="reasons-list"></div>
+    </section>
 
-<h3>Reasons</h3>
-<div id="reasons"></div>
+    <section class="panel">
+        <div class="section-label">ASSESSMENT</div>
+        <p id="explanation" class="explanation-text"></p>
+    </section>
 
-<h3>Explanation</h3>
-<div id="explanation"></div>
+    <footer class="controls">
+        <label class="switch-label" title="Fetch cached domain registration age via rdap.org">
+            <input type="checkbox" id="rdapToggle" class="switch-input" checked>
+            <span class="switch-slider"></span>
+            <span class="switch-text">RDAP Age</span>
+        </label>
+        <div class="btn-group">
+            <button id="revokeAllowBtn" type="button" class="btn btn-secondary" hidden>Revoke Allow</button>
+            <button id="rescanBtn" type="button" class="btn btn-primary">Rescan</button>
+        </div>
+    </footer>
 
-<script src="popup.js"></script>
-
+    <script src="popup.js"></script>
 </body>
 </html>

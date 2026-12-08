@@ -1,33 +1,189 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <title>ShieldScan — Threat Intercepted</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #111;
-            color: white;
-            text-align: center;
-            font-family: Arial;
-            padding-top: 100px;
+            background: radial-gradient(circle at top, rgba(239, 68, 68, 0.16), transparent 50%), #090e1a;
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+        }
+
+        .card {
+            max-width: 580px;
+            width: 100%;
+            background: #111827;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fca5a5;
+            margin-bottom: 6px;
         }
 
         h1 {
-            color: red;
-            font-size: 40px;
+            color: #f8fafc;
+            font-size: 26px;
+            margin: 0 0 8px 0;
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0 0 18px 0;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .blocked-url {
+            background: #090e1a;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            color: #f87171;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            padding: 11px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            word-break: break-all;
+            margin-bottom: 16px;
+        }
+
+        .reasons-box {
+            background: #090e1a;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+
+        .reasons-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin: 0 0 8px 0;
+        }
+
+        .reasons {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 13px;
+            color: #e2e8f0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         button {
-            padding: 10px;
-            margin-top: 20px;
-            font-size: 16px;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #goBackBtn {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #052e16;
+        }
+
+        #allowBtn {
+            background: transparent;
+            color: #94a3b8;
+            border: 1px solid #334155;
+        }
+
+        #allowBtn:hover {
+            color: #e2e8f0;
+            border-color: #64748b;
         }
     </style>
 </head>
 <body>
+    <main class="card">
+        <div class="icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="#ef4444" stroke-width="2" fill="rgba(239,68,68,0.12)"/>
+                <path d="M12 8V13" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="16.5" r="1.2" fill="#fca5a5"/>
+            </svg>
+        </div>
 
-<h1>⚠️ PHISHING DETECTED</h1>
-<p>This site is unsafe. Access blocked.</p>
+        <span class="eyebrow">ShieldScan On-Device Guard</span>
+        <h1>Phishing Threat Intercepted</h1>
+        <p class="subtitle" id="summary">ShieldScan blocked this website locally before it could steal credentials.</p>
 
-<button onclick="history.back()">Go Back</button>
+        <div class="meta-row">
+            <span class="badge" id="scoreBadge">Risk Score: 100%</span>
+            <span class="badge" id="domainBadge">Untrusted Host</span>
+        </div>
 
+        <div class="blocked-url" id="blockedUrl"></div>
+
+        <div class="reasons-box">
+            <div class="reasons-title">Why this site was blocked</div>
+            <div class="reasons" id="reasonsList"></div>
+        </div>
+
+        <div class="actions">
+            <button id="goBackBtn" type="button">Go Back to Safety</button>
+            <button id="allowBtn" type="button">Allow &amp; Continue Anyway</button>
+        </div>
+    </main>
+
+    <script src="block.js"></script>
 </body>
 </html>

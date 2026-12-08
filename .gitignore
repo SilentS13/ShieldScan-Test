@@ -1,0 +1,16 @@
+# Python
+backend/venv/
+venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Node / Tests
+node_modules/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

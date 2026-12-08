@@ -1,110 +1,63 @@
-# 🛡 ShieldScan — Real-Time Phishing Detection System
+# 🛡 ShieldScan — On-Device Real-Time Phishing Detection
 
-ShieldScan is a multi-layer phishing URL detection system built for cybersecurity learning, hackathons, and real-time browser protection demonstrations.
-
-It combines:
-- URL heuristic analysis
-- Typo-domain detection
-- Content analysis
-- Domain intelligence
-- Real-time Chrome extension scanning.
+ShieldScan is a lightweight, **100% on-device Chrome Extension (Manifest V3)** that detects and blocks phishing websites in real time—with **zero backend server** and **zero hosting cost**.
 
 ---
 
-# 🚀 Features
+## 🚀 Features
 
-✅ Real-time phishing detection  
-✅ Chrome Extension (Manifest V3)  
-✅ SAFE / SUSPICIOUS / MALICIOUS classification  
-✅ Automatic URL scanning  
-✅ Threat scoring system (0–100%)  
-✅ Explainable AI-style reasoning  
-✅ Automatic malicious website blocking  
-✅ Typo attack detection (g00gle, paypa1, etc.)  
-✅ Content-based login form analysis  
-✅ Risk meter and cybersecurity dashboard UI  
+- **Zero-Server On-Device Engine** — Runs directly inside the browser in `< 1 ms` per URL
+- **Multi-Layer Detection**:
+  - **URL Heuristics**: Length, hyphens, Shannon entropy, IP addresses, `@` authority obfuscation, punycode (`xn--`), suspicious TLDs, unencrypted HTTP, and suspicious keywords
+  - **Typo & Brand Mimicry**: Levenshtein edit distance + leetspeak/homoglyph normalization (`g00gle`, `paypa1`, `rnicrosoft`, `amaz0n`)
+  - **Live DOM Content Analysis**: Lightweight content script checks password inputs, external form submission targets, and urgent credential-harvesting phrases (works on SPAs too)
+  - **Optional Cached RDAP Domain Age**: Free public `rdap.org` lookup cached for 24 hours (can be toggled off in the popup for strict offline mode)
+- **Per-Tab Risk Dashboard** — Independent scan results per tab with risk bar, confidence, and explainable signals
+- **Automatic Malicious Blocking** — CSP-compliant block screen with safe back navigation and per-domain allowlisting
 
 ---
 
-# 🧠 Multi-Layer Detection Engine
+## 🧩 Project Structure
 
-## Layer 1 — URL Heuristics
-Analyzes:
-- URL length
-- Special characters
-- Entropy
-- Hyphens
-- IP usage
-- Suspicious keywords
-
----
-
-## Layer 2 — Domain Intelligence
-Checks:
-- WHOIS information
-- Trusted domains
-- Suspicious TLDs
-- Domain trust indicators
-
----
-
-## Layer 3 — Content Analysis
-Analyzes webpage content:
-- Login forms
-- Password fields
-- Suspicious text
-- Hidden phishing behavior
+```text
+ShieldScan-Test/
+├── extension/
+│   ├── manifest.json          # Manifest V3 config
+│   ├── background.js          # Service worker & per-tab scanner
+│   ├── content.js             # Lightweight DOM signal inspector
+│   ├── popup.html / popup.js  # Active-tab risk dashboard & RDAP toggle
+│   ├── block.html / block.js  # CSP-compliant phishing block page
+│   ├── styles.css             # Popup styling
+│   ├── icons/                 # Extension icons (16, 48, 128)
+│   └── engine/
+│       ├── config.js          # Trusted/banned domains, brands, risky TLDs
+│       ├── domainParser.js    # Zero-dependency URL/domain parser
+│       ├── heuristics.js      # URL & entropy feature analyzer
+│       ├── typoDetector.js    # Typosquatting & homoglyph detector
+│       ├── rdapChecker.js     # Optional cached RDAP domain-age lookup
+│       ├── scorer.js          # Multi-layer scoring & classification
+│       └── analyzer.js        # Unified on-device analysis pipeline
+├── tests/
+│   └── engine.test.mjs        # Unit & performance tests (node --test)
+├── backend/                   # Legacy Python FastAPI prototype (no longer required)
+└── screenshots/
+```
 
 ---
 
-## Layer 4 — Typo / Brand Mimic Detection
-Detects fake domains like:
-- g00gle
-- paypa1
-- micros0ft
-- amaz0n
+## 🛠 Installation (No Server Required)
 
-using typo analysis and similarity checking.
+1. Open Chrome (or any Chromium browser) and go to `chrome://extensions/`.
+2. Enable **Developer mode** (top right).
+3. Click **Load unpacked** and select the `extension/` folder.
+4. Browse normally—ShieldScan automatically scans webpages on-device and shows a badge (`✓`, `!`, or `✕`) per tab.
 
 ---
 
-# 🛠 Tech Stack
+## 🧪 Running Tests
 
-## Backend
-- Python
-- FastAPI
-- Requests
-- BeautifulSoup
-- tldextract
-
-## Frontend
-- Chrome Extension
-- JavaScript
-- HTML/CSS
-- Manifest V3
-
----
-
-# 🚀 Project Structure
+Requires Node.js 18+:
 
 ```bash
-ShieldScan_Project/
-│
-├── backend/
-│   ├── main.py
-│   ├── heuristics.py
-│   ├── typo_detector.py
-│   ├── content_analyzer.py
-│   ├── domain_analyzer.py
-│   ├── feature_extractor.py
-│   └── requirements.txt
-│
-├── extension/
-│   ├── manifest.json
-│   ├── background.js
-│   ├── popup.html
-│   ├── popup.js
-│   ├── styles.css
-│   └── block.html
-│
-└── screenshots/
+node --test tests/engine.test.mjs
+```
