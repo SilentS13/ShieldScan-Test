@@ -12,8 +12,9 @@ ShieldScan is a lightweight, **100% on-device Chrome Extension (Manifest V3)** t
   - **Typo & Brand Mimicry**: Levenshtein edit distance + leetspeak/homoglyph normalization (`g00gle`, `paypa1`, `rnicrosoft`, `amaz0n`)
   - **Live DOM Content Analysis**: Lightweight content script checks password inputs, external form submission targets, and urgent credential-harvesting phrases (works on SPAs too)
   - **Optional Cached RDAP Domain Age**: Free public `rdap.org` lookup cached for 24 hours (can be toggled off in the popup for strict offline mode)
-- **Per-Tab Risk Dashboard** — Independent scan results per tab with risk bar, confidence, and explainable signals
-- **Automatic Malicious Blocking** — CSP-compliant block screen with safe back navigation and per-domain allowlisting
+- **Per-Tab Risk Dashboard** — Circular SVG risk gauge, 4-layer status strip (`URL`, `Brand`, `DOM`, `RDAP`), 1-click URL copy, and explainable signals
+- **Automatic Malicious Blocking** — CSP-compliant block screen with safe back navigation, per-domain allowlisting, and **Revoke Allow** in the popup
+- **Shared-Hosting & False-Positive Protection** — Flags auto-generated high-entropy subdomains and brand impersonation on shared hosts (`pages.dev`, `workers.dev`, `vercel.app`, etc.) while keeping normal developer and dictionary-word domains `SAFE`
 
 ---
 
@@ -61,3 +62,8 @@ Requires Node.js 18+:
 ```bash
 node --test tests/engine.test.mjs
 ```
+
+### Quick Browser Test URLs (Safe)
+- **Blocked (`MALICIOUS`)**: `https://fake-bank-login.xyz`, `https://g00gle-verify.xyz/login`
+- **Warning (`SUSPICIOUS`)**: `https://paypa1.com/account`, `https://xn--pple-43d.com/login`
+- **Allowed (`SAFE`)**: `https://w3schools.com/html/`, `https://1password.com/`, `https://my-portfolio.vercel.app/`
